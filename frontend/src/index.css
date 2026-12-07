@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 215 28% 14%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 28% 14%;
+
+    --primary: 175 77% 30%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 20% 94%;
+    --secondary-foreground: 215 25% 22%;
+
+    --muted: 210 18% 93%;
+    --muted-foreground: 215 15% 44%;
+
+    --accent: 174 45% 93%;
+    --accent-foreground: 175 77% 24%;
+
+    --border: 214 20% 87%;
+    --input: 214 20% 85%;
+    --ring: 175 77% 30%;
+
+    --radius: 0.5rem;
+
+    /* Restrained semantic status tokens */
+    --status-success: 158 64% 28%;
+    --status-success-bg: 152 60% 94%;
+
+    --status-warning: 32 82% 34%;
+    --status-warning-bg: 42 88% 93%;
+
+    --status-danger: 0 65% 42%;
+    --status-danger-bg: 0 70% 95%;
+
+    --status-info: 192 70% 32%;
+    --status-info-bg: 192 65% 93%;
+
+    --status-neutral: 215 16% 38%;
+    --status-neutral-bg: 214 20% 92%;
+  }
+
+  .dark {
+    --background: 218 24% 10%;
+    --foreground: 210 20% 94%;
+
+    --card: 218 22% 13%;
+    --card-foreground: 210 20% 94%;
+
+    --primary: 173 68% 42%;
+    --primary-foreground: 218 24% 8%;
+
+    --secondary: 217 19% 19%;
+    --secondary-foreground: 210 20% 90%;
+
+    --muted: 217 19% 17%;
+    --muted-foreground: 215 15% 65%;
+
+    --accent: 175 35% 19%;
+    --accent-foreground: 173 68% 68%;
+
+    --border: 217 18% 22%;
+    --input: 217 18% 24%;
+    --ring: 173 68% 42%;
+
+    /* Restrained semantic status tokens (dark) */
+    --status-success: 156 58% 62%;
+    --status-success-bg: 158 40% 16%;
+
+    --status-warning: 38 85% 64%;
+    --status-warning-bg: 34 45% 17%;
+
+    --status-danger: 0 74% 68%;
+    --status-danger-bg: 0 42% 18%;
+
+    --status-info: 190 70% 62%;
+    --status-info-bg: 192 42% 17%;
+
+    --status-neutral: 215 16% 72%;
+    --status-neutral-bg: 217 18% 20%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
