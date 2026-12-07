@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 
 import { Layout } from "@/components/Layout";
+import { DataSplitsPage } from "@/pages/DataSplitsPage";
 import { LauncherPage } from "@/pages/LauncherPage";
 import { PlaceholderPage } from "@/pages/PlaceholderPage";
 import { TimelinePage } from "@/pages/TimelinePage";
@@ -11,16 +12,7 @@ export function AppRoutes() {
       <Route element={<Layout />}>
         <Route path="/" element={<LauncherPage />} />
         <Route path="/runs/:id" element={<TimelinePage />} />
-        <Route
-          path="/runs/:id/data"
-          element={
-            <PlaceholderPage
-              title="Data and splits"
-              description="UNSW-NB15 rare-class partitions (D_G, D_S, sealed D_H) and IDS_TEST."
-              moduleTag="M1"
-            />
-          }
-        />
+        <Route path="/runs/:id/data" element={<DataSplitsPage />} />
         <Route
           path="/runs/:id/release"
           element={
