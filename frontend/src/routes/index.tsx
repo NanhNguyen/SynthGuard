@@ -4,6 +4,7 @@ import { Layout } from "@/components/Layout";
 import { DataSplitsPage } from "@/pages/DataSplitsPage";
 import { LauncherPage } from "@/pages/LauncherPage";
 import { PlaceholderPage } from "@/pages/PlaceholderPage";
+import { ReleasePage } from "@/pages/ReleasePage";
 import { TimelinePage } from "@/pages/TimelinePage";
 
 export function AppRoutes() {
@@ -13,16 +14,7 @@ export function AppRoutes() {
         <Route path="/" element={<LauncherPage />} />
         <Route path="/runs/:id" element={<TimelinePage />} />
         <Route path="/runs/:id/data" element={<DataSplitsPage />} />
-        <Route
-          path="/runs/:id/release"
-          element={
-            <PlaceholderPage
-              title="Generate, score, release"
-              description="Slot-level acceptance, regeneration, drops, and what-if tau exploration."
-              moduleTag="M2 / M3 / M4"
-            />
-          }
-        />
+        <Route path="/runs/:id/release" element={<ReleasePage />} />
         <Route
           path="/runs/:id/baselines"
           element={
