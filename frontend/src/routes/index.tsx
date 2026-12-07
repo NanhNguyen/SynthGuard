@@ -3,6 +3,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { Layout } from "@/components/Layout";
 import { BaselinesPage } from "@/pages/BaselinesPage";
 import { DataSplitsPage } from "@/pages/DataSplitsPage";
+import { EvaluationPage } from "@/pages/EvaluationPage";
 import { LauncherPage } from "@/pages/LauncherPage";
 import { PlaceholderPage } from "@/pages/PlaceholderPage";
 import { ReleasePage } from "@/pages/ReleasePage";
@@ -17,17 +18,7 @@ export function AppRoutes() {
         <Route path="/runs/:id/data" element={<DataSplitsPage />} />
         <Route path="/runs/:id/release" element={<ReleasePage />} />
         <Route path="/runs/:id/baselines" element={<BaselinesPage />} />
-        <Route
-          path="/runs/:id/evaluation"
-          element={
-            <PlaceholderPage
-              title="Audit and utility"
-              description="Independent privacy audit on sealed D_H, IDS utility, and fidelity."
-              moduleTag="M6 / M7"
-              showLimits
-            />
-          }
-        />
+        <Route path="/runs/:id/evaluation" element={<EvaluationPage />} />
         <Route
           path="/runs/:id/scorecard"
           element={
