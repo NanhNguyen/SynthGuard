@@ -7,6 +7,7 @@ import { EvaluationPage } from "@/pages/EvaluationPage";
 import { LauncherPage } from "@/pages/LauncherPage";
 import { PlaceholderPage } from "@/pages/PlaceholderPage";
 import { ReleasePage } from "@/pages/ReleasePage";
+import { ScorecardPage } from "@/pages/ScorecardPage";
 import { TimelinePage } from "@/pages/TimelinePage";
 
 export function AppRoutes() {
@@ -19,17 +20,7 @@ export function AppRoutes() {
         <Route path="/runs/:id/release" element={<ReleasePage />} />
         <Route path="/runs/:id/baselines" element={<BaselinesPage />} />
         <Route path="/runs/:id/evaluation" element={<EvaluationPage />} />
-        <Route
-          path="/runs/:id/scorecard"
-          element={
-            <PlaceholderPage
-              title="Scorecard"
-              description="Aggregated findings, limits statement, and report downloads."
-              moduleTag="M8"
-              showLimits
-            />
-          }
-        />
+        <Route path="/runs/:id/scorecard" element={<ScorecardPage />} />
         <Route
           path="/runs/:id/artifacts"
           element={
