@@ -355,7 +355,11 @@ export function DataSplitsPage() {
             </div>
           }
         >
-          <div className="h-72 w-full">
+          <div
+            className="h-72 w-full"
+            role="img"
+            aria-label="Stacked bar chart of D_G, D_S, and sealed D_H record counts per attack class"
+          >
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
                 data={chartData}

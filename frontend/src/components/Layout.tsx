@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { NavLink, Outlet, useMatch } from "react-router-dom";
+import { NavLink, Outlet, useLocation, useMatch } from "react-router-dom";
 import {
   Activity,
   AlertTriangle,
@@ -7,12 +7,14 @@ import {
   FileBarChart,
   FolderTree,
   GitCompare,
+  Menu,
   Moon,
   PlayCircle,
   Scale,
   ShieldCheck,
   SlidersHorizontal,
   Sun,
+  X,
 } from "lucide-react";
 
 import { MonoId } from "@/components/MonoId";
@@ -92,6 +94,8 @@ function getInitialDark(): boolean {
 
 export function Layout() {
   const [dark, setDark] = useState<boolean>(getInitialDark);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const location = useLocation();
   const runMatch = useMatch("/runs/:id/*");
   const exactRunMatch = useMatch("/runs/:id");
   const currentRunId = runMatch?.params.id ?? exactRunMatch?.params.id ?? null;
@@ -107,36 +111,102 @@ export function Layout() {
     }
   }, [dark]);
 
+  // Close mobile drawer on navigation
+  useEffect(() => {
+    setMobileNavOpen(false);
+  }, [location.pathname, location.search]);
+
+  const navList = (
+    <nav aria-label="Pipeline navigation" className="space-y-1">
+      {NAV_ITEMS.map((item) => {
+        const Icon = item.Icon;
+        const disabled = item.requiresRun && !currentRunId;
+
+        if (disabled) {
+          return (
+            <div
+              key={item.label}
+              aria-disabled="true"
+              title="Select or start a run first"
+              className="flex cursor-not-allowed items-center gap-2.5 rounded-md px-3 py-2 text-sm text-muted-foreground/50"
+            >
+              <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="truncate">{item.label}</span>
+            </div>
+          );
+        }
+
+        const target = item.path(currentRunId ?? "");
+        return (
+          <NavLink
+            key={item.label}
+            to={target}
+            end={item.end}
+            className={({ isActive }) =>
+              cn(
+                "flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                isActive
+                  ? "bg-accent text-accent-foreground"
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
+              )
+            }
+          >
+            <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span className="truncate">{item.label}</span>
+          </NavLink>
+        );
+      })}
+    </nav>
+  );
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Fixed simulation banner required on every page */}
       <div
         role="status"
-        className="fixed inset-x-0 top-0 z-50 flex h-9 items-center justify-center gap-2 border-b border-border bg-status-warning-bg px-4 text-xs font-medium text-status-warning"
+        className="fixed inset-x-0 top-0 z-50 flex h-9 items-center justify-center gap-2 border-b border-border bg-status-warning-bg px-3 text-center text-xs font-medium text-status-warning"
       >
         <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-        <span>Simulated output. Not a real experiment.</span>
+        <span className="truncate">Simulated output. Not a real experiment.</span>
       </div>
 
       {/* Top navigation bar below fixed banner */}
-      <header className="fixed inset-x-0 top-9 z-40 flex h-14 items-center justify-between border-b border-border bg-card px-5">
-        <div className="flex items-center gap-3">
-          <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
-            <ShieldCheck className="h-4.5 w-4.5" aria-hidden="true" />
+      <header className="fixed inset-x-0 top-9 z-40 flex h-14 items-center justify-between gap-2 border-b border-border bg-card px-4 sm:px-5">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            className="lg:hidden"
+            onClick={() => setMobileNavOpen((prev) => !prev)}
+            aria-label={mobileNavOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={mobileNavOpen}
+          >
+            {mobileNavOpen ? (
+              <X className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Menu className="h-4 w-4" aria-hidden="true" />
+            )}
+          </Button>
+
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground">
+            <ShieldCheck className="h-4 w-4" aria-hidden="true" />
           </div>
-          <div className="leading-tight">
-            <div className="text-sm font-semibold tracking-tight text-foreground">
+          <div className="min-w-0 leading-tight">
+            <div className="truncate text-sm font-semibold tracking-tight text-foreground">
               SynthGuard
             </div>
-            <div className="text-xs text-muted-foreground">Run Explorer</div>
+            <div className="truncate text-xs text-muted-foreground">
+              Run Explorer
+            </div>
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2.5">
           {currentRunId && (
-            <div className="hidden items-center gap-2 sm:flex">
+            <div className="hidden items-center gap-2 md:flex">
               <span className="text-xs text-muted-foreground">Active run</span>
-              <MonoId value={currentRunId} />
+              <MonoId value={currentRunId} truncate />
             </div>
           )}
           <Button
@@ -149,64 +219,47 @@ export function Layout() {
             {dark ? (
               <>
                 <Sun className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Light</span>
+                <span className="hidden sm:inline">Light</span>
               </>
             ) : (
               <>
                 <Moon className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Dark</span>
+                <span className="hidden sm:inline">Dark</span>
               </>
             )}
           </Button>
         </div>
       </header>
 
+      {/* Mobile slide-over navigation drawer (< 1024px) */}
+      {mobileNavOpen && (
+        <div className="fixed inset-0 top-[92px] z-40 lg:hidden">
+          <div
+            className="absolute inset-0 bg-background/80 backdrop-blur-sm"
+            onClick={() => setMobileNavOpen(false)}
+            aria-hidden="true"
+          />
+          <aside className="relative h-full w-64 overflow-y-auto border-r border-border bg-card px-3 py-4 shadow-lg">
+            {currentRunId && (
+              <div className="mb-3 border-b border-border px-2 pb-3">
+                <span className="block text-xs text-muted-foreground">
+                  Active run
+                </span>
+                <MonoId value={currentRunId} truncate className="mt-1" />
+              </div>
+            )}
+            {navList}
+          </aside>
+        </div>
+      )}
+
       {/* Shell below banner (36px) + top bar (56px) = 92px */}
       <div className="flex pt-[92px]">
-        <aside className="fixed bottom-0 left-0 top-[92px] z-30 w-60 overflow-y-auto border-r border-border bg-card px-3 py-4">
-          <nav aria-label="Pipeline navigation" className="space-y-1">
-            {NAV_ITEMS.map((item) => {
-              const Icon = item.Icon;
-              const disabled = item.requiresRun && !currentRunId;
-
-              if (disabled) {
-                return (
-                  <div
-                    key={item.label}
-                    aria-disabled="true"
-                    title="Select or start a run first"
-                    className="flex cursor-not-allowed items-center gap-2.5 rounded-md px-3 py-2 text-sm text-muted-foreground/50"
-                  >
-                    <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span className="truncate">{item.label}</span>
-                  </div>
-                );
-              }
-
-              const target = item.path(currentRunId ?? "");
-              return (
-                <NavLink
-                  key={item.label}
-                  to={target}
-                  end={item.end}
-                  className={({ isActive }) =>
-                    cn(
-                      "flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors",
-                      isActive
-                        ? "bg-accent text-accent-foreground"
-                        : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                    )
-                  }
-                >
-                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span className="truncate">{item.label}</span>
-                </NavLink>
-              );
-            })}
-          </nav>
+        <aside className="fixed bottom-0 left-0 top-[92px] z-30 hidden w-60 overflow-y-auto border-r border-border bg-card px-3 py-4 lg:block">
+          {navList}
         </aside>
 
-        <main className="ml-60 min-h-[calc(100vh-92px)] flex-1 p-6">
+        <main className="min-h-[calc(100vh-92px)] min-w-0 flex-1 px-4 py-5 sm:p-6 lg:ml-60">
           <div className="mx-auto max-w-6xl">
             <Outlet />
           </div>

@@ -615,7 +615,11 @@ export function ReleasePage() {
             </div>
           }
         >
-          <div className="h-64 w-full">
+          <div
+            className="h-64 w-full"
+            role="img"
+            aria-label={`Risk score histogram with threshold tau at ${activeSummary.tau.toFixed(2)}`}
+          >
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
                 data={histogramData}

@@ -480,7 +480,11 @@ export function EvaluationPage() {
           title="TPR with 95% confidence intervals"
           description="Dot-plot by class. Worms (n_holdout=26) is a stress test with naturally wider uncertainty intervals."
         >
-          <div className="h-72 w-full">
+          <div
+            className="h-72 w-full"
+            role="img"
+            aria-label="Dot-plot chart of empirical TPR at 1% and 5% FPR with 95% confidence intervals per class"
+          >
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart
                 data={privacyDotData}
@@ -577,7 +581,11 @@ export function EvaluationPage() {
           title="Macro-F1 and rare-class PR-AUC by regime"
           description="Grouped comparison across TRTR, TSTR, augmented, and implemented baselines."
         >
-          <div className="h-72 w-full">
+          <div
+            className="h-72 w-full"
+            role="img"
+            aria-label="Grouped bar chart comparing Macro-F1 and rare-class PR-AUC across training regimes"
+          >
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
                 data={utilityBarData}

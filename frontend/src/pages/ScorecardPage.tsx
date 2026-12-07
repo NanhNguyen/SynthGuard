@@ -642,7 +642,11 @@ export function ScorecardPage() {
                 />
               }
             >
-              <div className="h-64 w-full">
+              <div
+                className="h-64 w-full"
+                role="img"
+                aria-label={`Candidate versus released risk histogram with threshold tau at ${metrics.release_summary.tau.toFixed(2)}`}
+              >
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart
                     data={histogramData}
