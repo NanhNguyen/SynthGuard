@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 
 import { Layout } from "@/components/Layout";
+import { BaselinesPage } from "@/pages/BaselinesPage";
 import { DataSplitsPage } from "@/pages/DataSplitsPage";
 import { LauncherPage } from "@/pages/LauncherPage";
 import { PlaceholderPage } from "@/pages/PlaceholderPage";
@@ -15,16 +16,7 @@ export function AppRoutes() {
         <Route path="/runs/:id" element={<TimelinePage />} />
         <Route path="/runs/:id/data" element={<DataSplitsPage />} />
         <Route path="/runs/:id/release" element={<ReleasePage />} />
-        <Route
-          path="/runs/:id/baselines"
-          element={
-            <PlaceholderPage
-              title="Baselines"
-              description="Matched-size uniform subsampling, noise control, and DP status."
-              moduleTag="M5"
-            />
-          }
-        />
+        <Route path="/runs/:id/baselines" element={<BaselinesPage />} />
         <Route
           path="/runs/:id/evaluation"
           element={
