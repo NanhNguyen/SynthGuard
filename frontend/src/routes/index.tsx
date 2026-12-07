@@ -3,22 +3,14 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { Layout } from "@/components/Layout";
 import { LauncherPage } from "@/pages/LauncherPage";
 import { PlaceholderPage } from "@/pages/PlaceholderPage";
+import { TimelinePage } from "@/pages/TimelinePage";
 
 export function AppRoutes() {
   return (
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<LauncherPage />} />
-        <Route
-          path="/runs/:id"
-          element={
-            <PlaceholderPage
-              title="Pipeline timeline"
-              description="Live execution stages and CLI-style log output."
-              moduleTag="M0"
-            />
-          }
-        />
+        <Route path="/runs/:id" element={<TimelinePage />} />
         <Route
           path="/runs/:id/data"
           element={
