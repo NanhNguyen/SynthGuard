@@ -1,11 +1,11 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 
 import { Layout } from "@/components/Layout";
+import { ArtifactsPage } from "@/pages/ArtifactsPage";
 import { BaselinesPage } from "@/pages/BaselinesPage";
 import { DataSplitsPage } from "@/pages/DataSplitsPage";
 import { EvaluationPage } from "@/pages/EvaluationPage";
 import { LauncherPage } from "@/pages/LauncherPage";
-import { PlaceholderPage } from "@/pages/PlaceholderPage";
 import { ReleasePage } from "@/pages/ReleasePage";
 import { ScorecardPage } from "@/pages/ScorecardPage";
 import { TimelinePage } from "@/pages/TimelinePage";
@@ -21,16 +21,7 @@ export function AppRoutes() {
         <Route path="/runs/:id/baselines" element={<BaselinesPage />} />
         <Route path="/runs/:id/evaluation" element={<EvaluationPage />} />
         <Route path="/runs/:id/scorecard" element={<ScorecardPage />} />
-        <Route
-          path="/runs/:id/artifacts"
-          element={
-            <PlaceholderPage
-              title="Artifact explorer"
-              description="Run file tree, SHA-256 checksums, previews, and M0–M8 dataflow."
-              moduleTag="M0–M8"
-            />
-          }
-        />
+        <Route path="/runs/:id/artifacts" element={<ArtifactsPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
