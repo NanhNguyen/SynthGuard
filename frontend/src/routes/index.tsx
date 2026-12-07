@@ -1,22 +1,14 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 
 import { Layout } from "@/components/Layout";
+import { LauncherPage } from "@/pages/LauncherPage";
 import { PlaceholderPage } from "@/pages/PlaceholderPage";
 
 export function AppRoutes() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route
-          path="/"
-          element={
-            <PlaceholderPage
-              title="Run launcher"
-              description="Configure a simulated SynthGuard run or pick a preset."
-              moduleTag="M0"
-            />
-          }
-        />
+        <Route path="/" element={<LauncherPage />} />
         <Route
           path="/runs/:id"
           element={

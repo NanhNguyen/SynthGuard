@@ -18,7 +18,7 @@ export interface DataTableProps<T> {
   className?: string;
 }
 
-export function DataTable<T extends Record<string, unknown>>({
+export function DataTable<T extends object>({
   columns,
   rows,
   rowKey,
@@ -66,7 +66,7 @@ export function DataTable<T extends Record<string, unknown>>({
                 className="transition-colors hover:bg-muted/30"
               >
                 {columns.map((col) => {
-                  const raw = row[col.key];
+                  const raw = (row as Record<string, unknown>)[col.key];
                   const content = col.render
                     ? col.render(row)
                     : raw === null || raw === undefined
