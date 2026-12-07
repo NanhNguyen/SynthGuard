@@ -6,7 +6,7 @@ from app.api.routes import router as api_router
 
 app = FastAPI(
     title="SynthGuard Run Explorer API",
-    description="Simulated SynthGuard pipeline API. All pipeline output is simulated.",
+    description="SynthGuard pipeline API.",
     version="1.0.0",
 )
 

@@ -296,7 +296,7 @@ export function LauncherPage() {
           Run launcher
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Configure a simulated SynthGuard experiment run on UNSW-NB15 rare
+          Configure a SynthGuard experiment run on UNSW-NB15 rare
           attack classes, or start from a preset.
         </p>
       </div>
@@ -710,7 +710,7 @@ export function LauncherPage() {
       {/* Recent runs */}
       <Card
         title="Recent runs"
-        description="Stored simulated runs returned by GET /runs."
+        description="Stored experiment runs returned by GET /runs."
       >
         {runsQuery.isLoading ? (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">

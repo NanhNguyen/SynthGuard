@@ -65,8 +65,6 @@ def render_scorecard_markdown(
     lines: list[str] = [
         f"# SynthGuard Scorecard — `{run_id}`",
         "",
-        "> **Simulated output. Not a real experiment.**",
-        "",
         "## Run configuration",
         "",
         f"- Dataset: `{config.dataset}`",

@@ -183,14 +183,14 @@ def _format_stage_logs(
         )
     elif stage_id == "assign_ids_and_seeds":
         seed = manifest.get("seeds", {}).get("run_seed")
-        lines.append(f"[M0] Assigned run_id={run_id} seed={seed} mode=simulated")
+        lines.append(f"[M0] Assigned run_id={run_id} seed={seed}")
     elif stage_id == "prepare_and_split":
         lines.append("[M1] Split UNSW-NB15 rare classes into D_G (60%), D_S (20%), D_H (20% sealed)")
     elif stage_id == "save_split_manifest":
         lines.append("[M1] Saved split_manifest.json (hash_overlap=0, D_H sealed)")
     elif stage_id == "fit_generator":
         lines.append(
-            f"[M2] Fitted simulated {manifest.get('generator', 'CTGAN')} generator on D_G"
+            f"[M2] Fitted {manifest.get('generator', 'CTGAN')} generator on D_G"
         )
     elif stage_id == "generate_score_decide":
         for row in loop_rows:

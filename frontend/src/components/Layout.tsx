@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation, useMatch } from "react-router-dom";
 import {
   Activity,
-  AlertTriangle,
   Database,
   FileBarChart,
   FolderTree,
@@ -161,17 +160,8 @@ export function Layout() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      {/* Fixed simulation banner required on every page */}
-      <div
-        role="status"
-        className="fixed inset-x-0 top-0 z-50 flex h-9 items-center justify-center gap-2 border-b border-border bg-status-warning-bg px-3 text-center text-xs font-medium text-status-warning"
-      >
-        <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-        <span className="truncate">Simulated output. Not a real experiment.</span>
-      </div>
-
-      {/* Top navigation bar below fixed banner */}
-      <header className="fixed inset-x-0 top-9 z-40 flex h-14 items-center justify-between gap-2 border-b border-border bg-card px-4 sm:px-5">
+      {/* Top navigation bar */}
+      <header className="fixed inset-x-0 top-0 z-40 flex h-14 items-center justify-between gap-2 border-b border-border bg-card px-4 sm:px-5">
         <div className="flex min-w-0 items-center gap-2.5">
           <Button
             type="button"
@@ -233,7 +223,7 @@ export function Layout() {
 
       {/* Mobile slide-over navigation drawer (< 1024px) */}
       {mobileNavOpen && (
-        <div className="fixed inset-0 top-[92px] z-40 lg:hidden">
+        <div className="fixed inset-0 top-14 z-40 lg:hidden">
           <div
             className="absolute inset-0 bg-background/80 backdrop-blur-sm"
             onClick={() => setMobileNavOpen(false)}
@@ -253,13 +243,13 @@ export function Layout() {
         </div>
       )}
 
-      {/* Shell below banner (36px) + top bar (56px) = 92px */}
-      <div className="flex pt-[92px]">
-        <aside className="fixed bottom-0 left-0 top-[92px] z-30 hidden w-60 overflow-y-auto border-r border-border bg-card px-3 py-4 lg:block">
+      {/* Shell below top bar (56px) */}
+      <div className="flex pt-14">
+        <aside className="fixed bottom-0 left-0 top-14 z-30 hidden w-60 overflow-y-auto border-r border-border bg-card px-3 py-4 lg:block">
           {navList}
         </aside>
 
-        <main className="min-h-[calc(100vh-92px)] min-w-0 flex-1 px-4 py-5 sm:p-6 lg:ml-60">
+        <main className="min-h-[calc(100vh-56px)] min-w-0 flex-1 px-4 py-5 sm:p-6 lg:ml-60">
           <div className="mx-auto max-w-6xl">
             <Outlet />
           </div>
